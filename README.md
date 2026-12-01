@@ -103,3 +103,5 @@ NavFit describes your own numbers against your own usual. It is not a medical de
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+The licence covers the code. The NavAIgate name and the app icon are not covered, so a build you publish yourself needs its own name and icon.
