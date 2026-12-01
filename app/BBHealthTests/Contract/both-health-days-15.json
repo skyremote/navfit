@@ -1,0 +1,2650 @@
+{
+ "ok": true,
+ "updatedAt": "2026-12-01T08:30:00.000Z",
+ "today": "2026-12-01",
+ "ouraCheckedAt": "2026-12-01T08:00:00.000Z",
+ "appleAt": "2026-12-01T08:10:00.000Z",
+ "sources": {
+  "O": "Oura",
+  "W": "Apple Watch",
+  "H": "Apple Health"
+ },
+ "scores": [
+  {
+   "key": "strain",
+   "title": "Strain",
+   "note": "Our own figure from steps and workout minutes",
+   "colour": "green"
+  },
+  {
+   "key": "recovery",
+   "title": "Recovery",
+   "note": "Oura readiness score",
+   "colour": "violet"
+  },
+  {
+   "key": "sleep",
+   "title": "Sleep",
+   "note": "Oura sleep score",
+   "colour": "blue"
+  }
+ ],
+ "groups": [
+  {
+   "key": "recovery",
+   "title": "Sleep and recovery"
+  },
+  {
+   "key": "activity",
+   "title": "Activity"
+  },
+  {
+   "key": "body",
+   "title": "Body and fitness"
+  }
+ ],
+ "measures": [
+  {
+   "key": "sleepLength",
+   "title": "Sleep duration",
+   "short": "Sleep",
+   "group": "recovery",
+   "unit": null,
+   "taken": "daily",
+   "colour": "blue",
+   "format": "duration",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "overnightHrv",
+   "title": "Overnight HRV (RMSSD)",
+   "short": "Overnight HRV",
+   "group": "recovery",
+   "unit": "ms",
+   "taken": "daily",
+   "colour": "violet",
+   "format": "tenth",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "lowestHeartRate",
+   "title": "Lowest overnight heart rate",
+   "short": "Lowest heart rate",
+   "group": "recovery",
+   "unit": "bpm",
+   "taken": "daily",
+   "colour": "violet",
+   "format": "tenth",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "stress",
+   "title": "Time stressed",
+   "short": "Time stressed",
+   "group": "recovery",
+   "unit": null,
+   "taken": "daily",
+   "colour": "gold",
+   "format": "duration",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "watchHrv",
+   "title": "Watch HRV (SDNN)",
+   "short": "Watch HRV",
+   "group": "recovery",
+   "unit": "ms",
+   "taken": "daily",
+   "colour": "violet",
+   "format": "tenth",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "watchRestingHeartRate",
+   "title": "Watch resting heart rate",
+   "short": "Watch resting HR",
+   "group": "recovery",
+   "unit": "bpm",
+   "taken": "daily",
+   "colour": "violet",
+   "format": "tenth",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "steps",
+   "title": "Steps",
+   "short": "Steps",
+   "group": "activity",
+   "unit": null,
+   "taken": "daily",
+   "colour": "green",
+   "format": "whole",
+   "joins": false,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "workoutMinutes",
+   "title": "Workout duration",
+   "short": "Workout",
+   "group": "activity",
+   "unit": "min",
+   "taken": "daily",
+   "colour": "green",
+   "format": "tenth",
+   "joins": true,
+   "score": false,
+   "none": "No workout"
+  },
+  {
+   "key": "ouraActivity",
+   "title": "Oura activity score",
+   "short": "Oura activity",
+   "group": "activity",
+   "unit": null,
+   "taken": "daily",
+   "colour": "green",
+   "format": "tenth",
+   "joins": false,
+   "score": true,
+   "none": null
+  },
+  {
+   "key": "vo2Max",
+   "title": "VO₂ max",
+   "short": "VO₂ max",
+   "group": "body",
+   "unit": "ml/kg/min",
+   "taken": "sometimes",
+   "colour": "green",
+   "format": "tenth",
+   "joins": true,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "heartRateRecovery",
+   "title": "Heart rate recovery",
+   "short": "Heart rate recovery",
+   "group": "body",
+   "unit": "bpm",
+   "taken": "sometimes",
+   "colour": "green",
+   "format": "tenth",
+   "joins": true,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "weight",
+   "title": "Weight",
+   "short": "Weight",
+   "group": "body",
+   "unit": "kg",
+   "taken": "sometimes",
+   "colour": "blue",
+   "format": "tenth",
+   "joins": true,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "bodyFat",
+   "title": "Body fat",
+   "short": "Body fat",
+   "group": "body",
+   "unit": "%",
+   "taken": "sometimes",
+   "colour": "blue",
+   "format": "tenth",
+   "joins": true,
+   "score": false,
+   "none": null
+  },
+  {
+   "key": "leanMass",
+   "title": "Lean body mass",
+   "short": "Lean mass",
+   "group": "body",
+   "unit": "kg",
+   "taken": "sometimes",
+   "colour": "blue",
+   "format": "tenth",
+   "joins": true,
+   "score": false,
+   "none": null
+  }
+ ],
+ "parts": [
+  {
+   "key": "pn",
+   "of": "readiness",
+   "oura": "previous_night",
+   "title": "Previous night"
+  },
+  {
+   "key": "sb",
+   "of": "readiness",
+   "oura": "sleep_balance",
+   "title": "Sleep balance"
+  },
+  {
+   "key": "hb",
+   "of": "readiness",
+   "oura": "hrv_balance",
+   "title": "HRV balance"
+  },
+  {
+   "key": "rh",
+   "of": "readiness",
+   "oura": "resting_heart_rate",
+   "title": "Resting heart rate"
+  },
+  {
+   "key": "bt",
+   "of": "readiness",
+   "oura": "body_temperature",
+   "title": "Body temperature"
+  },
+  {
+   "key": "ri",
+   "of": "readiness",
+   "oura": "recovery_index",
+   "title": "Recovery index"
+  },
+  {
+   "key": "ab",
+   "of": "readiness",
+   "oura": "activity_balance",
+   "title": "Activity balance"
+  },
+  {
+   "key": "pa",
+   "of": "readiness",
+   "oura": "previous_day_activity",
+   "title": "Previous day activity"
+  },
+  {
+   "key": "sr",
+   "of": "readiness",
+   "oura": "sleep_regularity",
+   "title": "Sleep regularity"
+  },
+  {
+   "key": "ts",
+   "of": "sleep",
+   "oura": "total_sleep",
+   "title": "Total sleep"
+  },
+  {
+   "key": "ef",
+   "of": "sleep",
+   "oura": "efficiency",
+   "title": "Efficiency"
+  },
+  {
+   "key": "rs",
+   "of": "sleep",
+   "oura": "restfulness",
+   "title": "Restfulness"
+  },
+  {
+   "key": "rm",
+   "of": "sleep",
+   "oura": "rem_sleep",
+   "title": "REM sleep"
+  },
+  {
+   "key": "dp",
+   "of": "sleep",
+   "oura": "deep_sleep",
+   "title": "Deep sleep"
+  },
+  {
+   "key": "la",
+   "of": "sleep",
+   "oura": "latency",
+   "title": "Latency"
+  },
+  {
+   "key": "ti",
+   "of": "sleep",
+   "oura": "timing",
+   "title": "Timing"
+  }
+ ],
+ "nightKeys": {
+  "bs": "Went to bed (minutes from midnight)",
+  "be": "Got up (minutes from midnight)",
+  "ib": "Time in bed (minutes)",
+  "la": "Time to fall asleep (minutes)",
+  "dp": "Deep sleep (minutes)",
+  "rm": "REM sleep (minutes)",
+  "li": "Light sleep (minutes)",
+  "aw": "Awake in bed (minutes)",
+  "br": "Breathing rate (breaths a minute)",
+  "ph": "The stages every five minutes from going to bed: 1 deep, 2 light, 3 REM, 4 awake (the last 14 nights only)"
+ },
+ "tags": {
+  "alcohol": "Alcohol",
+  "lateMeal": "Late meal",
+  "ill": "Ill",
+  "travel": "Travel"
+ },
+ "recovery": {
+  "version": "v2",
+  "weights": {
+   "hrv": 0.25,
+   "heart": 0.25,
+   "sleep": 0.2,
+   "breathing": 0.15,
+   "temperature": 0.15
+  },
+  "bands": {
+   "e": "Excellent",
+   "g": "Good",
+   "f": "Fair",
+   "l": "Low",
+   "v": "Very low"
+  },
+  "sources": {
+   "r": "ring",
+   "w": "watch-only",
+   "b": "ring and Watch"
+  },
+  "note": "The weights are NavFit's own. No vendor publishes its formula."
+ },
+ "days": [
+  {
+   "d": "2026-11-17",
+   "st": 83,
+   "re": 71,
+   "sl": 80,
+   "m": {
+    "sleepLength": {
+     "v": 23520,
+     "t": "6h 32m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.64
+    },
+    "overnightHrv": {
+     "v": 31,
+     "t": "31 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.19
+    },
+    "lowestHeartRate": {
+     "v": 52,
+     "t": "52 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.5
+    },
+    "stress": {
+     "v": 3217,
+     "t": "0h 54m",
+     "s": "O",
+     "p": "below",
+     "g": 0.14
+    },
+    "watchHrv": {
+     "v": 47.52,
+     "t": "47.5 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.63
+    },
+    "watchRestingHeartRate": {
+     "v": 62,
+     "t": "62 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.5
+    },
+    "steps": {
+     "v": 11975,
+     "t": "11,975",
+     "s": "W",
+     "p": "high",
+     "g": 0.98
+    },
+    "workoutMinutes": {
+     "v": 40,
+     "t": "40 min",
+     "s": "H"
+    },
+    "ouraActivity": {
+     "v": 79,
+     "t": "79",
+     "s": "O",
+     "p": "usual",
+     "g": 0.57
+    }
+   },
+   "n": {
+    "bs": -12,
+    "be": 421,
+    "ib": 433,
+    "la": 18,
+    "dp": 76,
+    "rm": 70,
+    "li": 245,
+    "aw": 41,
+    "br": 15.5
+   },
+   "lv": 59,
+   "lb": "f",
+   "ns": 84,
+   "nb": "Good",
+   "ts": 91
+  },
+  {
+   "d": "2026-11-18",
+   "st": 38,
+   "re": 82,
+   "sl": 71,
+   "m": {
+    "sleepLength": {
+     "v": 27840,
+     "t": "7h 44m",
+     "s": "O",
+     "p": "above",
+     "g": 0.94
+    },
+    "overnightHrv": {
+     "v": 35,
+     "t": "35 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.35
+    },
+    "lowestHeartRate": {
+     "v": 57,
+     "t": "57 bpm",
+     "s": "O",
+     "p": "high",
+     "g": 1
+    },
+    "stress": {
+     "v": 3761,
+     "t": "1h 3m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.23
+    },
+    "watchHrv": {
+     "v": 37.39,
+     "t": "37.4 ms",
+     "s": "W",
+     "p": "below",
+     "g": 0.24
+    },
+    "watchRestingHeartRate": {
+     "v": 59,
+     "t": "59 bpm",
+     "s": "W",
+     "p": "below",
+     "g": 0.2
+    },
+    "steps": {
+     "v": 2651,
+     "t": "2,651",
+     "s": "W",
+     "p": "low",
+     "g": 0
+    },
+    "workoutMinutes": {
+     "v": 30,
+     "t": "30 min",
+     "s": "H",
+     "p": "low",
+     "g": 0
+    },
+    "ouraActivity": {
+     "v": 55,
+     "t": "55",
+     "s": "O",
+     "p": "low",
+     "g": 0
+    }
+   },
+   "n": {
+    "bs": -68,
+    "be": 433,
+    "ib": 501,
+    "la": 12,
+    "dp": 84,
+    "rm": 91,
+    "li": 290,
+    "aw": 37,
+    "br": 15
+   },
+   "lv": 94,
+   "lb": "e",
+   "ns": 93,
+   "nb": "Excellent",
+   "ts": 38
+  },
+  {
+   "d": "2026-11-19",
+   "st": 23,
+   "re": 78,
+   "sl": 71,
+   "m": {
+    "sleepLength": {
+     "v": 22860,
+     "t": "6h 21m",
+     "s": "O",
+     "p": "below",
+     "g": 0.6
+    },
+    "overnightHrv": {
+     "v": 33,
+     "t": "33 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.27
+    },
+    "lowestHeartRate": {
+     "v": 50,
+     "t": "50 bpm",
+     "s": "O",
+     "p": "below",
+     "g": 0.3
+    },
+    "stress": {
+     "v": 7928,
+     "t": "2h 12m",
+     "s": "O",
+     "p": "high",
+     "g": 0.96
+    },
+    "watchHrv": {
+     "v": 45.3,
+     "t": "45.3 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.54
+    },
+    "watchRestingHeartRate": {
+     "v": 61,
+     "t": "61 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.4
+    },
+    "steps": {
+     "v": 4562,
+     "t": "4,562",
+     "s": "W",
+     "p": "usual",
+     "g": 0.2
+    },
+    "ouraActivity": {
+     "v": 90,
+     "t": "90",
+     "s": "O",
+     "p": "above",
+     "g": 0.85
+    }
+   },
+   "n": {
+    "bs": -64,
+    "be": 385,
+    "ib": 449,
+    "la": 11,
+    "dp": 73,
+    "rm": 91,
+    "li": 218,
+    "aw": 68,
+    "br": 15.3
+   },
+   "lv": 22,
+   "lb": "v",
+   "ns": 77,
+   "nb": "Good",
+   "ts": 12
+  },
+  {
+   "d": "2026-11-20",
+   "st": 46,
+   "re": null,
+   "sl": null,
+   "m": {
+    "sleepLength": {
+     "v": 28251,
+     "t": "7h 51m",
+     "s": "W",
+     "p": "high",
+     "g": 0.97
+    },
+    "stress": {
+     "v": 8461,
+     "t": "2h 21m",
+     "s": "O",
+     "p": "high",
+     "g": 1
+    },
+    "watchHrv": {
+     "v": 44.31,
+     "t": "44.3 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.51
+    },
+    "watchRestingHeartRate": {
+     "v": 64,
+     "t": "64 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.7
+    },
+    "steps": {
+     "v": 2516,
+     "t": "2,516",
+     "s": "W",
+     "p": "low",
+     "g": 0
+    },
+    "workoutMinutes": {
+     "v": 40,
+     "t": "40 min",
+     "s": "H",
+     "p": "high",
+     "g": 1
+    },
+    "ouraActivity": {
+     "v": 96,
+     "t": "96",
+     "s": "O",
+     "p": "high",
+     "g": 1
+    }
+   },
+   "lv": 87,
+   "lb": "g",
+   "ls": "w",
+   "ns": 92,
+   "nb": "Excellent",
+   "ts": 67
+  },
+  {
+   "d": "2026-11-21",
+   "st": 50,
+   "re": 62,
+   "sl": 74,
+   "m": {
+    "sleepLength": {
+     "v": 28860,
+     "t": "8h 1m",
+     "s": "O",
+     "p": "high",
+     "g": 1
+    },
+    "overnightHrv": {
+     "v": 46,
+     "t": "46 ms",
+     "s": "O",
+     "p": "above",
+     "g": 0.77
+    },
+    "lowestHeartRate": {
+     "v": 55,
+     "t": "55 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.8
+    },
+    "stress": {
+     "v": 1861,
+     "t": "0h 31m",
+     "s": "O",
+     "p": "low",
+     "g": 0
+    },
+    "watchHrv": {
+     "v": 45.89,
+     "t": "45.9 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.57
+    },
+    "watchRestingHeartRate": {
+     "v": 58,
+     "t": "58 bpm",
+     "s": "W",
+     "p": "below",
+     "g": 0.1
+    },
+    "steps": {
+     "v": 10611,
+     "t": "10,611",
+     "s": "W",
+     "p": "above",
+     "g": 0.84
+    },
+    "ouraActivity": {
+     "v": 75,
+     "t": "75",
+     "s": "O",
+     "p": "usual",
+     "g": 0.49
+    }
+   },
+   "n": {
+    "bs": -18,
+    "be": 494,
+    "ib": 512,
+    "la": 22,
+    "dp": 93,
+    "rm": 105,
+    "li": 283,
+    "aw": 31,
+    "br": 15.3
+   },
+   "lv": 84,
+   "lb": "g",
+   "ns": 94,
+   "nb": "Excellent",
+   "ts": 52
+  },
+  {
+   "d": "2026-11-22",
+   "st": 23,
+   "re": 79,
+   "sl": 69,
+   "m": {
+    "sleepLength": {
+     "v": 26460,
+     "t": "7h 21m",
+     "s": "O",
+     "p": "above",
+     "g": 0.84
+    },
+    "overnightHrv": {
+     "v": 46,
+     "t": "46 ms",
+     "s": "O",
+     "p": "above",
+     "g": 0.77
+    },
+    "lowestHeartRate": {
+     "v": 56,
+     "t": "56 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.9
+    },
+    "stress": {
+     "v": 3566,
+     "t": "0h 59m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.26
+    },
+    "watchHrv": {
+     "v": 42,
+     "t": "42 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.42
+    },
+    "watchRestingHeartRate": {
+     "v": 59,
+     "t": "59 bpm",
+     "s": "W",
+     "p": "below",
+     "g": 0.2
+    },
+    "steps": {
+     "v": 4579,
+     "t": "4,579",
+     "s": "W",
+     "p": "usual",
+     "g": 0.21
+    },
+    "ouraActivity": {
+     "v": 74,
+     "t": "74",
+     "s": "O",
+     "p": "usual",
+     "g": 0.46
+    }
+   },
+   "n": {
+    "bs": -45,
+    "be": 434,
+    "ib": 479,
+    "la": 19,
+    "dp": 76,
+    "rm": 101,
+    "li": 264,
+    "aw": 38,
+    "br": 15
+   },
+   "lv": 96,
+   "lb": "e",
+   "ns": 94,
+   "nb": "Excellent",
+   "ts": 12
+  },
+  {
+   "d": "2026-11-23",
+   "st": 77,
+   "re": 60,
+   "sl": 66,
+   "m": {
+    "sleepLength": {
+     "v": 24540,
+     "t": "6h 49m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.7
+    },
+    "overnightHrv": {
+     "v": 47,
+     "t": "47 ms",
+     "s": "O",
+     "p": "above",
+     "g": 0.81
+    },
+    "lowestHeartRate": {
+     "v": 48,
+     "t": "48 bpm",
+     "s": "O",
+     "p": "below",
+     "g": 0.1
+    },
+    "stress": {
+     "v": 3447,
+     "t": "0h 57m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.24
+    },
+    "watchHrv": {
+     "v": 51.67,
+     "t": "51.7 ms",
+     "s": "W",
+     "p": "above",
+     "g": 0.83
+    },
+    "watchRestingHeartRate": {
+     "v": 65,
+     "t": "65 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.8
+    },
+    "steps": {
+     "v": 8677,
+     "t": "8,677",
+     "s": "W",
+     "p": "usual",
+     "g": 0.64
+    },
+    "workoutMinutes": {
+     "v": 40,
+     "t": "40 min",
+     "s": "H",
+     "p": "high",
+     "g": 1
+    },
+    "ouraActivity": {
+     "v": 61,
+     "t": "61",
+     "s": "O",
+     "p": "below",
+     "g": 0.15
+    }
+   },
+   "n": {
+    "bs": -43,
+    "be": 418,
+    "ib": 461,
+    "la": 22,
+    "dp": 67,
+    "rm": 91,
+    "li": 252,
+    "aw": 52,
+    "br": 15.1
+   },
+   "lv": 87,
+   "lb": "g",
+   "ns": 87,
+   "nb": "Excellent",
+   "ts": 69
+  },
+  {
+   "d": "2026-11-24",
+   "st": 36,
+   "re": 60,
+   "sl": 72,
+   "m": {
+    "sleepLength": {
+     "v": 22620,
+     "t": "6h 17m",
+     "s": "O",
+     "p": "below",
+     "g": 0.57
+    },
+    "overnightHrv": {
+     "v": 29,
+     "t": "29 ms",
+     "s": "O",
+     "p": "below",
+     "g": 0.12
+    },
+    "lowestHeartRate": {
+     "v": 51,
+     "t": "51 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.4
+    },
+    "stress": {
+     "v": 3893,
+     "t": "1h 5m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.31
+    },
+    "watchHrv": {
+     "v": 30.63,
+     "t": "30.6 ms",
+     "s": "W",
+     "p": "low",
+     "g": 0
+    },
+    "watchRestingHeartRate": {
+     "v": 63,
+     "t": "63 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.67
+    },
+    "steps": {
+     "v": 7227,
+     "t": "7,227",
+     "s": "W",
+     "p": "usual",
+     "g": 0.49
+    },
+    "ouraActivity": {
+     "v": 63,
+     "t": "63",
+     "s": "O",
+     "p": "usual",
+     "g": 0.2
+    }
+   },
+   "n": {
+    "bs": -52,
+    "be": 396,
+    "ib": 448,
+    "la": 15,
+    "dp": 65,
+    "rm": 68,
+    "li": 244,
+    "aw": 71,
+    "br": 14.5
+   },
+   "lv": 12,
+   "lb": "v",
+   "ns": 75,
+   "nb": "Good",
+   "ts": 19
+  },
+  {
+   "d": "2026-11-25",
+   "st": 18,
+   "re": 73,
+   "sl": 67,
+   "m": {
+    "sleepLength": {
+     "v": 22440,
+     "t": "6h 14m",
+     "s": "O",
+     "p": "below",
+     "g": 0.56
+    },
+    "overnightHrv": {
+     "v": 47,
+     "t": "47 ms",
+     "s": "O",
+     "p": "above",
+     "g": 0.81
+    },
+    "lowestHeartRate": {
+     "v": 50,
+     "t": "50 bpm",
+     "s": "O",
+     "p": "below",
+     "g": 0.3
+    },
+    "stress": {
+     "v": 7843,
+     "t": "2h 11m",
+     "s": "O",
+     "p": "above",
+     "g": 0.91
+    },
+    "watchHrv": {
+     "v": 47.14,
+     "t": "47.1 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.66
+    },
+    "watchRestingHeartRate": {
+     "v": 67,
+     "t": "67 bpm",
+     "s": "W",
+     "p": "high",
+     "g": 1
+    },
+    "steps": {
+     "v": 3509,
+     "t": "3,509",
+     "s": "W",
+     "p": "below",
+     "g": 0.1
+    },
+    "ouraActivity": {
+     "v": 81,
+     "t": "81",
+     "s": "O",
+     "p": "usual",
+     "g": 0.63
+    }
+   },
+   "n": {
+    "bs": -102,
+    "be": 338,
+    "ib": 440,
+    "la": 10,
+    "dp": 73,
+    "rm": 84,
+    "li": 217,
+    "aw": 66,
+    "br": 15.2
+   },
+   "lv": 79,
+   "lb": "g",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "47 ms",
+      "u": "35 ms",
+      "z": 1.21,
+      "d": -1,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "58 bpm",
+      "u": "59 bpm",
+      "z": -0.17,
+      "d": -0.17,
+      "w": 0.25,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "6h 14m",
+      "u": "6h 55m",
+      "z": -0.88,
+      "d": 0.88,
+      "w": 0.2,
+      "ph": "Lowered the score"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "15.2 a minute",
+      "u": "14.9 a minute",
+      "z": 0.6,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "−0.2 °C",
+      "u": "−0 °C",
+      "z": -0.49,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     }
+    ],
+    "c": 59,
+    "t": {
+     "w": "This week: 5 nights Good or better, 2 Low or worse.",
+     "l": [
+      "Heart rate variability: 41 ms this week, usual 32 to 40 ms",
+      "Night-to-night spread of heart rate variability: 19.6%",
+      "Sleeping heart rate: 59 bpm this week, usual 57 to 61 bpm",
+      "Sleep: −0h 24m against your usual over 6 nights",
+      "Training: 80 workout minutes this week, less than your recent weeks"
+     ]
+    }
+   },
+   "ns": 73,
+   "nb": "Good",
+   "nx": {
+    "cv": "Oura ring (Watch not worn all night)",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "6h 14m",
+      "u": "Need 8h 0m",
+      "s": 65,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "42% of sleep",
+      "u": "Target 40%",
+      "s": 100,
+      "w": 0.15,
+      "ph": "On target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "85%",
+      "u": "Target 90%",
+      "s": 80,
+      "w": 0.1,
+      "ph": "Close to target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "56 min",
+      "u": "Target 15 min or less",
+      "s": 45,
+      "w": 0.15,
+      "ph": "Below target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "22:18",
+      "u": "Usual 23:01",
+      "s": 94,
+      "w": 0.1,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "05:38",
+      "u": "Usual 06:47",
+      "s": 82,
+      "w": 0.1,
+      "ph": "Off your usual"
+     }
+    ]
+   },
+   "ts": 44,
+   "tx": {
+    "cv": "Apple Watch heart rate, steps and 1 NavFit session",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "0 min in zones, 0 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 0,
+      "w": 0,
+      "ph": "None today"
+     },
+     {
+      "k": "strength",
+      "t": "NavFit sessions",
+      "r": "1 session, 66 min",
+      "u": "Minutes × effort ÷ 5",
+      "s": 35,
+      "w": 0.79,
+      "ph": "Most of today's strain"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "3,509 steps",
+      "u": "200 steps a point",
+      "s": 9,
+      "w": 0.21,
+      "ph": "Part of today's strain"
+     }
+    ]
+   }
+  },
+  {
+   "d": "2026-11-26",
+   "st": 64,
+   "re": 77,
+   "sl": 80,
+   "m": {
+    "sleepLength": {
+     "v": 24300,
+     "t": "6h 45m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.69
+    },
+    "overnightHrv": {
+     "v": 49,
+     "t": "49 ms",
+     "s": "O",
+     "p": "above",
+     "g": 0.88
+    },
+    "lowestHeartRate": {
+     "v": 49,
+     "t": "49 bpm",
+     "s": "O",
+     "p": "below",
+     "g": 0.2
+    },
+    "stress": {
+     "v": 4287,
+     "t": "1h 11m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.37
+    },
+    "watchHrv": {
+     "v": 36.68,
+     "t": "36.7 ms",
+     "s": "W",
+     "p": "below",
+     "g": 0.24
+    },
+    "watchRestingHeartRate": {
+     "v": 62,
+     "t": "62 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.5
+    },
+    "steps": {
+     "v": 6191,
+     "t": "6,191",
+     "s": "W",
+     "p": "usual",
+     "g": 0.38
+    },
+    "workoutMinutes": {
+     "v": 40,
+     "t": "40 min",
+     "s": "H",
+     "p": "high",
+     "g": 1
+    },
+    "ouraActivity": {
+     "v": 86,
+     "t": "86",
+     "s": "O",
+     "p": "usual",
+     "g": 0.76
+    }
+   },
+   "n": {
+    "bs": -75,
+    "be": 405,
+    "ib": 480,
+    "la": 20,
+    "dp": 75,
+    "rm": 92,
+    "li": 239,
+    "aw": 75,
+    "br": 15
+   },
+   "lv": 66,
+   "lb": "f",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "49 ms",
+      "u": "36 ms",
+      "z": 1.17,
+      "d": -1,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "62 bpm",
+      "u": "59 bpm",
+      "z": 1.05,
+      "d": 1.05,
+      "w": 0.25,
+      "ph": "Lowered the score a lot"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "6h 45m",
+      "u": "6h 54m",
+      "z": -0.19,
+      "d": 0.19,
+      "w": 0.2,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "15 a minute",
+      "u": "15 a minute",
+      "z": 0.16,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "−0.2 °C",
+      "u": "−0 °C",
+      "z": -0.51,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     }
+    ],
+    "c": 44,
+    "t": {
+     "w": "This week: 5 nights Good or better, 1 Low or worse, 1 Fair.",
+     "l": [
+      "Heart rate variability: 43 ms this week, usual 32 to 41 ms",
+      "Night-to-night spread of heart rate variability: 18.1%",
+      "Sleeping heart rate: 60 bpm this week, usual 57 to 61 bpm",
+      "Sleep: +0h 3m against your usual over 6 nights",
+      "Training: 120 workout minutes this week, more than your recent weeks"
+     ]
+    }
+   },
+   "ns": 83,
+   "nb": "Good",
+   "nx": {
+    "cv": "Oura ring and Apple Watch",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "6h 45m ring, 6h 59m Watch",
+      "u": "Need 8h 0m",
+      "s": 77,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "41% of sleep ring, 32% of sleep Watch",
+      "u": "Target 40%",
+      "s": 91,
+      "w": 0.15,
+      "ph": "On target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "84% ring, 86% Watch",
+      "u": "Target 90%",
+      "s": 80,
+      "w": 0.1,
+      "ph": "Close to target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "55 min ring, 17 min Watch",
+      "u": "Target 15 min or less",
+      "s": 67,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "22:45 ring, 22:36 Watch",
+      "u": "Usual 22:56",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "06:45 ring, 06:43 Watch",
+      "u": "Usual 06:44",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     }
+    ]
+   },
+   "ts": 50,
+   "tx": {
+    "cv": "Apple Watch heart rate and steps",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "32 min in zones, 61 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 33,
+      "w": 0.66,
+      "ph": "Most of today's strain"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "6,191 steps",
+      "u": "200 steps a point",
+      "s": 17,
+      "w": 0.34,
+      "ph": "Part of today's strain"
+     }
+    ]
+   }
+  },
+  {
+   "d": "2026-11-27",
+   "st": 50,
+   "re": 66,
+   "sl": 84,
+   "m": {
+    "sleepLength": {
+     "v": 23100,
+     "t": "6h 25m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.61
+    },
+    "overnightHrv": {
+     "v": 29,
+     "t": "29 ms",
+     "s": "O",
+     "p": "below",
+     "g": 0.12
+    },
+    "lowestHeartRate": {
+     "v": 51,
+     "t": "51 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.4
+    },
+    "stress": {
+     "v": 3850,
+     "t": "1h 4m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.3
+    },
+    "watchHrv": {
+     "v": 54.24,
+     "t": "54.2 ms",
+     "s": "W",
+     "p": "above",
+     "g": 0.94
+    },
+    "watchRestingHeartRate": {
+     "v": 67,
+     "t": "67 bpm",
+     "s": "W",
+     "p": "high",
+     "g": 1
+    },
+    "steps": {
+     "v": 10257,
+     "t": "10,257",
+     "s": "W",
+     "p": "above",
+     "g": 0.8
+    },
+    "ouraActivity": {
+     "v": 71,
+     "t": "71",
+     "s": "O",
+     "p": "usual",
+     "g": 0.39
+    }
+   },
+   "n": {
+    "bs": -58,
+    "be": 392,
+    "ib": 450,
+    "la": 10,
+    "dp": 56,
+    "rm": 92,
+    "li": 237,
+    "aw": 65,
+    "br": 15.2
+   },
+   "lv": 41,
+   "lb": "l",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "29 ms",
+      "u": "37 ms",
+      "z": -1.01,
+      "d": 1.01,
+      "w": 0.25,
+      "ph": "Lowered the score a lot"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "57 bpm",
+      "u": "59 bpm",
+      "z": -0.46,
+      "d": -0.46,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "6h 25m",
+      "u": "6h 52m",
+      "z": -0.61,
+      "d": 0.61,
+      "w": 0.2,
+      "ph": "Lowered the score"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "15.2 a minute",
+      "u": "15 a minute",
+      "z": 0.61,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "+0.2 °C",
+      "u": "−0 °C",
+      "z": 1.02,
+      "d": 0.02,
+      "w": 0.15,
+      "ph": "Near your usual"
+     }
+    ],
+    "c": 26,
+    "t": {
+     "w": "This week: 4 nights Good or better, 2 Low or worse, 1 Fair.",
+     "l": [
+      "Heart rate variability: 41 ms this week, usual 33 to 42 ms",
+      "Night-to-night spread of heart rate variability: 21.9%",
+      "Sleeping heart rate: 59 bpm this week, usual 57 to 61 bpm",
+      "Sleep: −0h 8m against your usual over 7 nights",
+      "Training: 80 workout minutes this week, less than your recent weeks"
+     ]
+    }
+   },
+   "ns": 78,
+   "nb": "Good",
+   "nx": {
+    "cv": "Oura ring and Apple Watch",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "6h 25m ring, 6h 25m Watch",
+      "u": "Need 8h 0m",
+      "s": 68,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "38% of sleep ring, 30% of sleep Watch",
+      "u": "Target 40%",
+      "s": 80,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "86% ring, 87% Watch",
+      "u": "Target 90%",
+      "s": 85,
+      "w": 0.1,
+      "ph": "Close to target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "55 min ring, 16 min Watch",
+      "u": "Target 15 min or less",
+      "s": 67,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "23:02 ring, 23:06 Watch",
+      "u": "Usual 22:56",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "06:32 ring, 06:28 Watch",
+      "u": "Usual 06:43",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     }
+    ]
+   },
+   "ts": 28,
+   "tx": {
+    "cv": "Apple Watch heart rate and steps",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "0 min in zones, 0 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 0,
+      "w": 0,
+      "ph": "None today"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "10,257 steps",
+      "u": "200 steps a point",
+      "s": 28,
+      "w": 1,
+      "ph": "Most of today's strain"
+     }
+    ]
+   }
+  },
+  {
+   "d": "2026-11-28",
+   "st": 14,
+   "re": 75,
+   "sl": 80,
+   "m": {
+    "sleepLength": {
+     "v": 23160,
+     "t": "6h 26m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.61
+    },
+    "overnightHrv": {
+     "v": 36,
+     "t": "36 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.38
+    },
+    "lowestHeartRate": {
+     "v": 47,
+     "t": "47 bpm",
+     "s": "O",
+     "p": "low",
+     "g": 0
+    },
+    "stress": {
+     "v": 2039,
+     "t": "0h 34m",
+     "s": "O",
+     "p": "low",
+     "g": 0.03
+    },
+    "watchHrv": {
+     "v": 48.61,
+     "t": "48.6 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.71
+    },
+    "watchRestingHeartRate": {
+     "v": 67,
+     "t": "67 bpm",
+     "s": "W",
+     "p": "high",
+     "g": 1
+    },
+    "steps": {
+     "v": 2797,
+     "t": "2,797",
+     "s": "W",
+     "p": "low",
+     "g": 0.03
+    },
+    "ouraActivity": {
+     "v": 76,
+     "t": "76",
+     "s": "O",
+     "p": "usual",
+     "g": 0.51
+    }
+   },
+   "n": {
+    "bs": -32,
+    "be": 400,
+    "ib": 432,
+    "la": 20,
+    "dp": 78,
+    "rm": 73,
+    "li": 234,
+    "aw": 46,
+    "br": 15
+   },
+   "lv": 78,
+   "lb": "g",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "36 ms",
+      "u": "36 ms",
+      "z": 0,
+      "d": 0,
+      "w": 0.25,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "56 bpm",
+      "u": "59 bpm",
+      "z": -0.76,
+      "d": -0.76,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "6h 26m",
+      "u": "6h 49m",
+      "z": -0.53,
+      "d": 0.53,
+      "w": 0.2,
+      "ph": "Lowered the score"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "15 a minute",
+      "u": "15 a minute",
+      "z": 0.1,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "−0 °C",
+      "u": "−0 °C",
+      "z": 0,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     }
+    ],
+    "c": 57,
+    "t": {
+     "w": "This week: 4 nights Good or better, 2 Low or worse, 1 Fair.",
+     "l": [
+      "Heart rate variability: 40 ms this week, usual 32 to 41 ms",
+      "Night-to-night spread of heart rate variability: 21.7%",
+      "Sleeping heart rate: 59 bpm this week, usual 57 to 61 bpm",
+      "Sleep: −1h 26m against your usual over 7 nights",
+      "Training: 80 workout minutes this week, less than your recent weeks"
+     ]
+    }
+   },
+   "ns": 84,
+   "nb": "Good",
+   "nx": {
+    "cv": "Oura ring and Apple Watch",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "6h 26m ring, 6h 38m Watch",
+      "u": "Need 8h 0m",
+      "s": 71,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "39% of sleep ring, 31% of sleep Watch",
+      "u": "Target 40%",
+      "s": 84,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "89% ring, 93% Watch",
+      "u": "Target 90%",
+      "s": 100,
+      "w": 0.1,
+      "ph": "On target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "26 min ring, 19 min Watch",
+      "u": "Target 15 min or less",
+      "s": 89,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "23:28 ring, 23:31 Watch",
+      "u": "Usual 22:59",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "06:40 ring, 06:41 Watch",
+      "u": "Usual 06:41",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     }
+    ]
+   },
+   "ts": 8,
+   "tx": {
+    "cv": "Apple Watch heart rate and steps",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "0 min in zones, 0 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 0,
+      "w": 0,
+      "ph": "None today"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "2,797 steps",
+      "u": "200 steps a point",
+      "s": 8,
+      "w": 1,
+      "ph": "Most of today's strain"
+     }
+    ]
+   }
+  },
+  {
+   "d": "2026-11-29",
+   "st": 77,
+   "re": 58,
+   "sl": 89,
+   "m": {
+    "sleepLength": {
+     "v": 22680,
+     "t": "6h 18m",
+     "s": "O",
+     "p": "below",
+     "g": 0.58
+    },
+    "overnightHrv": {
+     "v": 41,
+     "t": "41 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.58
+    },
+    "lowestHeartRate": {
+     "v": 54,
+     "t": "54 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.7
+    },
+    "stress": {
+     "v": 8119,
+     "t": "2h 15m",
+     "s": "O",
+     "p": "high",
+     "g": 0.95
+    },
+    "watchHrv": {
+     "v": 46.98,
+     "t": "47 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.65
+    },
+    "watchRestingHeartRate": {
+     "v": 63,
+     "t": "63 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.6
+    },
+    "steps": {
+     "v": 8762,
+     "t": "8,762",
+     "s": "W",
+     "p": "usual",
+     "g": 0.65
+    },
+    "workoutMinutes": {
+     "v": 40,
+     "t": "40 min",
+     "s": "H",
+     "p": "high",
+     "g": 1
+    },
+    "ouraActivity": {
+     "v": 90,
+     "t": "90",
+     "s": "O",
+     "p": "above",
+     "g": 0.85
+    }
+   },
+   "n": {
+    "bs": -58,
+    "be": 356,
+    "ib": 414,
+    "la": 21,
+    "dp": 55,
+    "rm": 87,
+    "li": 236,
+    "aw": 36,
+    "br": 15
+   },
+   "lv": 39,
+   "lb": "l",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "41 ms",
+      "u": "36 ms",
+      "z": 0.49,
+      "d": -0.49,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "62 bpm",
+      "u": "59 bpm",
+      "z": 1,
+      "d": 1,
+      "w": 0.25,
+      "ph": "Lowered the score"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "6h 18m",
+      "u": "6h 49m",
+      "z": -0.73,
+      "d": 0.73,
+      "w": 0.2,
+      "ph": "Lowered the score"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "15 a minute",
+      "u": "15 a minute",
+      "z": 0.07,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "+0.1 °C",
+      "u": "−0 °C",
+      "z": 0.65,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     }
+    ],
+    "c": 25,
+    "t": {
+     "w": "This week: 3 nights Good or better, 3 Low or worse, 1 Fair.",
+     "l": [
+      "Heart rate variability: 39 ms this week, usual 32 to 41 ms",
+      "Night-to-night spread of heart rate variability: 20.9%",
+      "Sleeping heart rate: 60 bpm this week, usual 57 to 60 bpm",
+      "Sleep: −2h 26m against your usual over 7 nights",
+      "Training: 120 workout minutes this week, more than your recent weeks"
+     ]
+    }
+   },
+   "ns": 83,
+   "nb": "Good",
+   "nx": {
+    "cv": "Oura ring and Apple Watch",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "6h 18m ring, 6h 41m Watch",
+      "u": "Need 8h 0m",
+      "s": 70,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "38% of sleep ring, 32% of sleep Watch",
+      "u": "Target 40%",
+      "s": 81,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "91% ring, 95% Watch",
+      "u": "Target 90%",
+      "s": 100,
+      "w": 0.1,
+      "ph": "On target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "15 min ring, 30 min Watch",
+      "u": "Target 15 min or less",
+      "s": 92,
+      "w": 0.15,
+      "ph": "On target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "23:02 ring, 22:52 Watch",
+      "u": "Usual 23:04",
+      "s": 100,
+      "w": 0.1,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "05:56 ring, 05:52 Watch",
+      "u": "Usual 06:41",
+      "s": 92,
+      "w": 0.1,
+      "ph": "Near your usual"
+     }
+    ]
+   },
+   "ts": 79,
+   "tx": {
+    "cv": "Apple Watch heart rate, steps and 1 NavFit session",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "31 min in zones, 56 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 32,
+      "w": 0.29,
+      "ph": "Part of today's strain"
+     },
+     {
+      "k": "strength",
+      "t": "NavFit sessions",
+      "r": "1 session, 67 min, effort 7",
+      "u": "Minutes × effort ÷ 5",
+      "s": 53,
+      "w": 0.48,
+      "ph": "Part of today's strain"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "8,762 steps",
+      "u": "200 steps a point",
+      "s": 25,
+      "w": 0.23,
+      "ph": "Part of today's strain"
+     }
+    ]
+   }
+  },
+  {
+   "d": "2026-11-30",
+   "st": 50,
+   "re": 90,
+   "sl": 76,
+   "m": {
+    "sleepLength": {
+     "v": 24900,
+     "t": "6h 55m",
+     "s": "O",
+     "p": "usual",
+     "g": 0.73
+    },
+    "overnightHrv": {
+     "v": 42,
+     "t": "42 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.62
+    },
+    "lowestHeartRate": {
+     "v": 54,
+     "t": "54 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.7
+    },
+    "stress": {
+     "v": 1916,
+     "t": "0h 32m",
+     "s": "O",
+     "p": "low",
+     "g": 0.01
+    },
+    "watchHrv": {
+     "v": 56.64,
+     "t": "56.6 ms",
+     "s": "W",
+     "p": "high",
+     "g": 1
+    },
+    "watchRestingHeartRate": {
+     "v": 59,
+     "t": "59 bpm",
+     "s": "W",
+     "p": "below",
+     "g": 0.2
+    },
+    "steps": {
+     "v": 11349,
+     "t": "11,349",
+     "s": "W",
+     "p": "above",
+     "g": 0.91
+    },
+    "ouraActivity": {
+     "v": 82,
+     "t": "82",
+     "s": "O",
+     "p": "usual",
+     "g": 0.66
+    }
+   },
+   "n": {
+    "bs": -5,
+    "be": 473,
+    "ib": 478,
+    "la": 18,
+    "dp": 83,
+    "rm": 96,
+    "li": 236,
+    "aw": 63,
+    "br": 15.1
+   },
+   "lv": 89,
+   "lb": "g",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "42 ms",
+      "u": "36 ms",
+      "z": 0.59,
+      "d": -0.59,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "57 bpm",
+      "u": "59 bpm",
+      "z": -0.67,
+      "d": -0.67,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "6h 55m",
+      "u": "6h 48m",
+      "z": 0.17,
+      "d": -0.17,
+      "w": 0.2,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "15.1 a minute",
+      "u": "15 a minute",
+      "z": 0.31,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "+0.2 °C",
+      "u": "−0 °C",
+      "z": 1.03,
+      "d": 0.03,
+      "w": 0.15,
+      "ph": "Near your usual"
+     }
+    ],
+    "c": 79,
+    "t": {
+     "w": "This week: 3 nights Good or better, 3 Low or worse, 1 Fair.",
+     "l": [
+      "Heart rate variability: 38 ms this week, usual 32 to 41 ms",
+      "Night-to-night spread of heart rate variability: 19.8%",
+      "Sleeping heart rate: 59 bpm this week, usual 57 to 61 bpm",
+      "Sleep: −2h 16m against your usual over 7 nights",
+      "Training: 80 workout minutes this week, less than your recent weeks"
+     ]
+    }
+   },
+   "ns": 85,
+   "nb": "Excellent",
+   "nx": {
+    "cv": "Oura ring and Apple Watch",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "6h 55m ring, 7h 20m Watch",
+      "u": "Need 8h 0m",
+      "s": 82,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "43% of sleep ring, 32% of sleep Watch",
+      "u": "Target 40%",
+      "s": 94,
+      "w": 0.15,
+      "ph": "On target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "87% ring, 95% Watch",
+      "u": "Target 90%",
+      "s": 100,
+      "w": 0.1,
+      "ph": "On target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "45 min ring, 19 min Watch",
+      "u": "Target 15 min or less",
+      "s": 74,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "23:55 ring, 00:02 Watch",
+      "u": "Usual 23:01",
+      "s": 87,
+      "w": 0.1,
+      "ph": "Off your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "07:53 ring, 07:44 Watch",
+      "u": "Usual 06:41",
+      "s": 82,
+      "w": 0.1,
+      "ph": "Off your usual"
+     }
+    ]
+   },
+   "ts": 31,
+   "tx": {
+    "cv": "Apple Watch heart rate and steps",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "0 min in zones, 0 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 0,
+      "w": 0,
+      "ph": "None today"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "11,349 steps",
+      "u": "200 steps a point",
+      "s": 31,
+      "w": 1,
+      "ph": "Most of today's strain"
+     }
+    ]
+   }
+  },
+  {
+   "d": "2026-12-01",
+   "st": 33,
+   "re": 87,
+   "sl": 83,
+   "m": {
+    "sleepLength": {
+     "v": 26460,
+     "t": "7h 21m",
+     "s": "O",
+     "p": "above",
+     "g": 0.84
+    },
+    "overnightHrv": {
+     "v": 45,
+     "t": "45 ms",
+     "s": "O",
+     "p": "usual",
+     "g": 0.71
+    },
+    "lowestHeartRate": {
+     "v": 52,
+     "t": "52 bpm",
+     "s": "O",
+     "p": "usual",
+     "g": 0.5
+    },
+    "stress": {
+     "v": 3354,
+     "t": "0h 56m",
+     "s": "O",
+     "g": 0.23,
+     "so": true
+    },
+    "watchHrv": {
+     "v": 45.93,
+     "t": "45.9 ms",
+     "s": "W",
+     "p": "usual",
+     "g": 0.59
+    },
+    "watchRestingHeartRate": {
+     "v": 60,
+     "t": "60 bpm",
+     "s": "W",
+     "p": "usual",
+     "g": 0.3
+    },
+    "steps": {
+     "v": 6690,
+     "t": "6,690",
+     "s": "W",
+     "g": 0.43,
+     "so": true
+    },
+    "ouraActivity": {
+     "v": 61,
+     "t": "61",
+     "s": "O",
+     "g": 0.15,
+     "so": true
+    }
+   },
+   "n": {
+    "bs": -238,
+    "be": 281,
+    "ib": 519,
+    "la": 17,
+    "dp": 75,
+    "rm": 84,
+    "li": 282,
+    "aw": 78,
+    "br": 14.8
+   },
+   "lv": 91,
+   "lb": "e",
+   "lx": {
+    "cv": "Based on 5 of 5 signals, ring",
+    "p": [
+     {
+      "k": "hrv",
+      "t": "Heart rate variability",
+      "r": "45 ms",
+      "u": "37 ms",
+      "z": 0.88,
+      "d": -0.88,
+      "w": 0.25,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "heart",
+      "t": "Sleeping heart rate",
+      "r": "58 bpm",
+      "u": "59 bpm",
+      "z": -0.1,
+      "d": -0.1,
+      "w": 0.25,
+      "ph": "Near your usual"
+     },
+     {
+      "k": "sleep",
+      "t": "Time asleep",
+      "r": "7h 21m",
+      "u": "6h 49m",
+      "z": 0.78,
+      "d": -0.78,
+      "w": 0.2,
+      "ph": "Lifted the score"
+     },
+     {
+      "k": "breathing",
+      "t": "Breathing rate",
+      "r": "14.8 a minute",
+      "u": "15 a minute",
+      "z": -0.39,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     },
+     {
+      "k": "temperature",
+      "t": "Temperature",
+      "r": "−0.2 °C",
+      "u": "−0 °C",
+      "z": -0.51,
+      "d": 0,
+      "w": 0.15,
+      "ph": "Within your usual"
+     }
+    ],
+    "c": 82,
+    "t": {
+     "w": "This week: 4 nights Good or better, 2 Low or worse, 1 Fair.",
+     "l": [
+      "Heart rate variability: 41 ms this week, usual 33 to 41 ms",
+      "Night-to-night spread of heart rate variability: 16.7%",
+      "Sleeping heart rate: 59 bpm this week, usual 57 to 60 bpm",
+      "Sleep: −1h 16m against your usual over 7 nights",
+      "Training: 80 workout minutes this week, less than your recent weeks"
+     ]
+    }
+   },
+   "ns": 72,
+   "nb": "Good",
+   "nx": {
+    "cv": "Oura ring and Apple Watch",
+    "p": [
+     {
+      "k": "asleep",
+      "t": "Time asleep",
+      "r": "7h 21m ring, 7h 34m Watch",
+      "u": "Need 8h 0m",
+      "s": 89,
+      "w": 0.4,
+      "ph": "Close to target"
+     },
+     {
+      "k": "restorative",
+      "t": "Deep and REM sleep",
+      "r": "36% of sleep ring, 30% of sleep Watch",
+      "u": "Target 40%",
+      "s": 75,
+      "w": 0.15,
+      "ph": "Close to target"
+     },
+     {
+      "k": "efficiency",
+      "t": "Efficiency",
+      "r": "85% ring, 87% Watch",
+      "u": "Target 90%",
+      "s": 84,
+      "w": 0.1,
+      "ph": "Close to target"
+     },
+     {
+      "k": "awake",
+      "t": "Awake after falling asleep",
+      "r": "62 min ring, 23 min Watch",
+      "u": "Target 15 min or less",
+      "s": 59,
+      "w": 0.15,
+      "ph": "Below target"
+     },
+     {
+      "k": "bedtime",
+      "t": "Bedtime",
+      "r": "20:02 ring, 20:00 Watch",
+      "u": "Usual 23:04",
+      "s": 27,
+      "w": 0.1,
+      "ph": "Far off your usual"
+     },
+     {
+      "k": "wake",
+      "t": "Wake time",
+      "r": "04:41 ring, 04:40 Watch",
+      "u": "Usual 06:43",
+      "s": 56,
+      "w": 0.1,
+      "ph": "Off your usual"
+     }
+    ]
+   },
+   "ts": 55,
+   "tx": {
+    "cv": "Apple Watch heart rate, steps and 1 NavFit session",
+    "p": [
+     {
+      "k": "cardio",
+      "t": "Heart rate",
+      "r": "0 min in zones, 0 points",
+      "u": "Zones from 62 to 195 bpm",
+      "s": 0,
+      "w": 0,
+      "ph": "None today"
+     },
+     {
+      "k": "strength",
+      "t": "NavFit sessions",
+      "r": "1 session, 48 min, effort 7",
+      "u": "Minutes × effort ÷ 5",
+      "s": 38,
+      "w": 0.67,
+      "ph": "Most of today's strain"
+     },
+     {
+      "k": "steps",
+      "t": "Steps",
+      "r": "6,690 steps",
+      "u": "200 steps a point",
+      "s": 19,
+      "w": 0.33,
+      "ph": "Part of today's strain"
+     }
+    ]
+   }
+  }
+ ]
+}

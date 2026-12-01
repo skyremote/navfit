@@ -1,0 +1,15 @@
+{
+ "ok": true, "schema": 1, "rev": 9,
+ "exercises": [], "plans": [], "sessions": [],
+ "descriptions": [
+  { "id": "d0c5a1b2-3c4d-4e5f-8a9b-0c1d2e3f4a5b", "rev": 9, "text": "Cross training: 5 rounds of 10 kettlebell swings at 24 kg, 10 burpees and a 200 m row, then 3 sets of 8 pull-ups and a 2 minute plank", "startedAt": "2026-11-29T16:23:00+01:00", "endedAt": "2026-11-29T17:15:00+01:00", "name": "Cross training", "activity": "Cross Training", "healthWorkoutId": "0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D", "by": "user", "updatedAt": "2026-11-30T05:20:00+01:00", "state": "ready",
+   "result": { "name": "Cross training", "confidence": "medium", "assumptions": "Rowing is kept as a timed set of about 50 seconds a round, because no time was given.",
+    "items": [
+     { "exerciseName": "Kettlebell Swing", "equipment": "kettlebell", "supersetGroup": "A", "sets": [ {"kind":"work","kg":24,"reps":10}, {"kind":"work","kg":24,"reps":10}, {"kind":"work","kg":24,"reps":10}, {"kind":"work","kg":24,"reps":10}, {"kind":"work","kg":24,"reps":10} ] },
+     { "exerciseName": "Burpee", "equipment": "bodyweight", "supersetGroup": "A", "sets": [ {"kind":"work","reps":10}, {"kind":"work","reps":10}, {"kind":"work","reps":10}, {"kind":"work","reps":10}, {"kind":"work","reps":10} ] },
+     { "exerciseName": "Rowing Machine", "equipment": "machine", "supersetGroup": "A", "note": "200 m a round", "sets": [ {"kind":"work","seconds":50}, {"kind":"work","seconds":50}, {"kind":"work","seconds":50}, {"kind":"work","seconds":50}, {"kind":"work","seconds":50} ] },
+     { "exerciseName": "Pull-up", "equipment": "bodyweight", "sets": [ {"kind":"work","reps":8}, {"kind":"work","reps":8}, {"kind":"work","reps":8} ] },
+     { "exerciseName": "Plank", "equipment": "bodyweight", "sets": [ {"kind":"work","seconds":120} ] }
+    ] } }
+ ]
+}

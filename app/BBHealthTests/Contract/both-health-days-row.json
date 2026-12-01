@@ -1,0 +1,237 @@
+{
+ "d": "2026-12-01",
+ "st": 33,
+ "re": 87,
+ "sl": 83,
+ "m": {
+  "sleepLength": {
+   "v": 26460,
+   "t": "7h 21m",
+   "s": "O",
+   "p": "above",
+   "g": 0.84
+  },
+  "overnightHrv": {
+   "v": 45,
+   "t": "45 ms",
+   "s": "O",
+   "p": "usual",
+   "g": 0.71
+  },
+  "lowestHeartRate": {
+   "v": 52,
+   "t": "52 bpm",
+   "s": "O",
+   "p": "usual",
+   "g": 0.5
+  },
+  "stress": {
+   "v": 3354,
+   "t": "0h 56m",
+   "s": "O",
+   "g": 0.23,
+   "so": true
+  },
+  "watchHrv": {
+   "v": 45.93,
+   "t": "45.9 ms",
+   "s": "W",
+   "p": "usual",
+   "g": 0.59
+  },
+  "watchRestingHeartRate": {
+   "v": 60,
+   "t": "60 bpm",
+   "s": "W",
+   "p": "usual",
+   "g": 0.3
+  },
+  "steps": {
+   "v": 6690,
+   "t": "6,690",
+   "s": "W",
+   "g": 0.43,
+   "so": true
+  },
+  "ouraActivity": {
+   "v": 61,
+   "t": "61",
+   "s": "O",
+   "g": 0.15,
+   "so": true
+  }
+ },
+ "n": {
+  "bs": -238,
+  "be": 281,
+  "ib": 519,
+  "la": 17,
+  "dp": 75,
+  "rm": 84,
+  "li": 282,
+  "aw": 78,
+  "br": 14.8
+ },
+ "lv": 91,
+ "lb": "e",
+ "lx": {
+  "cv": "Based on 5 of 5 signals, ring",
+  "p": [
+   {
+    "k": "hrv",
+    "t": "Heart rate variability",
+    "r": "45 ms",
+    "u": "37 ms",
+    "z": 0.88,
+    "d": -0.88,
+    "w": 0.25,
+    "ph": "Lifted the score"
+   },
+   {
+    "k": "heart",
+    "t": "Sleeping heart rate",
+    "r": "58 bpm",
+    "u": "59 bpm",
+    "z": -0.1,
+    "d": -0.1,
+    "w": 0.25,
+    "ph": "Near your usual"
+   },
+   {
+    "k": "sleep",
+    "t": "Time asleep",
+    "r": "7h 21m",
+    "u": "6h 49m",
+    "z": 0.78,
+    "d": -0.78,
+    "w": 0.2,
+    "ph": "Lifted the score"
+   },
+   {
+    "k": "breathing",
+    "t": "Breathing rate",
+    "r": "14.8 a minute",
+    "u": "15 a minute",
+    "z": -0.39,
+    "d": 0,
+    "w": 0.15,
+    "ph": "Within your usual"
+   },
+   {
+    "k": "temperature",
+    "t": "Temperature",
+    "r": "−0.2 °C",
+    "u": "−0 °C",
+    "z": -0.51,
+    "d": 0,
+    "w": 0.15,
+    "ph": "Within your usual"
+   }
+  ],
+  "c": 82,
+  "t": {
+   "w": "This week: 4 nights Good or better, 2 Low or worse, 1 Fair.",
+   "l": [
+    "Heart rate variability: 41 ms this week, usual 33 to 41 ms",
+    "Night-to-night spread of heart rate variability: 16.7%",
+    "Sleeping heart rate: 59 bpm this week, usual 57 to 60 bpm",
+    "Sleep: −1h 16m against your usual over 7 nights",
+    "Training: 80 workout minutes this week, less than your recent weeks"
+   ]
+  }
+ },
+ "ns": 72,
+ "nb": "Good",
+ "nx": {
+  "cv": "Oura ring and Apple Watch",
+  "p": [
+   {
+    "k": "asleep",
+    "t": "Time asleep",
+    "r": "7h 21m ring, 7h 34m Watch",
+    "u": "Need 8h 0m",
+    "s": 89,
+    "w": 0.4,
+    "ph": "Close to target"
+   },
+   {
+    "k": "restorative",
+    "t": "Deep and REM sleep",
+    "r": "36% of sleep ring, 30% of sleep Watch",
+    "u": "Target 40%",
+    "s": 75,
+    "w": 0.15,
+    "ph": "Close to target"
+   },
+   {
+    "k": "efficiency",
+    "t": "Efficiency",
+    "r": "85% ring, 87% Watch",
+    "u": "Target 90%",
+    "s": 84,
+    "w": 0.1,
+    "ph": "Close to target"
+   },
+   {
+    "k": "awake",
+    "t": "Awake after falling asleep",
+    "r": "62 min ring, 23 min Watch",
+    "u": "Target 15 min or less",
+    "s": 59,
+    "w": 0.15,
+    "ph": "Below target"
+   },
+   {
+    "k": "bedtime",
+    "t": "Bedtime",
+    "r": "20:02 ring, 20:00 Watch",
+    "u": "Usual 23:04",
+    "s": 27,
+    "w": 0.1,
+    "ph": "Far off your usual"
+   },
+   {
+    "k": "wake",
+    "t": "Wake time",
+    "r": "04:41 ring, 04:40 Watch",
+    "u": "Usual 06:43",
+    "s": 56,
+    "w": 0.1,
+    "ph": "Off your usual"
+   }
+  ]
+ },
+ "ts": 55,
+ "tx": {
+  "cv": "Apple Watch heart rate, steps and 1 NavFit session",
+  "p": [
+   {
+    "k": "cardio",
+    "t": "Heart rate",
+    "r": "0 min in zones, 0 points",
+    "u": "Zones from 62 to 195 bpm",
+    "s": 0,
+    "w": 0,
+    "ph": "None today"
+   },
+   {
+    "k": "strength",
+    "t": "NavFit sessions",
+    "r": "1 session, 48 min, effort 7",
+    "u": "Minutes × effort ÷ 5",
+    "s": 38,
+    "w": 0.67,
+    "ph": "Most of today's strain"
+   },
+   {
+    "k": "steps",
+    "t": "Steps",
+    "r": "6,690 steps",
+    "u": "200 steps a point",
+    "s": 19,
+    "w": 0.33,
+    "ph": "Part of today's strain"
+   }
+  ]
+ }
+}

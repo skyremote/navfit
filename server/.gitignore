@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.vite/
+# Data, secrets and environment files never go into git.
+navfit-data/
+data/
+secrets/
+backups/
+*.token
+*.oauth
+.env
+.env.*
+!.env.example
+*.tar
+*.tar.gz

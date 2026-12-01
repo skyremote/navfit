@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+**/dist
+.git
+data
+secrets
+backups
+*.env
+.env
+.env.*
+*.tar
+*.tar.gz
+navfit-data

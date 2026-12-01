@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "updatedAt": "2026-12-01T08:30:00.000Z",
+ "day": "2026-12-01",
+ "dayLabel": "Today",
+ "rings": {
+  "strain": 33,
+  "recovery": 91,
+  "sleep": 83,
+  "readiness": 87
+ },
+ "stats": [
+  {
+   "key": "steps",
+   "title": "Steps",
+   "text": "6,690"
+  },
+  {
+   "key": "sleep",
+   "title": "Sleep",
+   "text": "7h 21m"
+  },
+  {
+   "key": "hrv",
+   "title": "HRV",
+   "text": "45 ms"
+  },
+  {
+   "key": "restingHeartRate",
+   "title": "Resting HR",
+   "text": "52 bpm"
+  }
+ ],
+ "scores": {
+  "sleep": 72,
+  "recovery": 91,
+  "strain": 55
+ },
+ "built": {
+  "sleep": "Oura ring and Apple Watch",
+  "recovery": "Oura ring",
+  "strain": "Apple Watch heart rate, steps and 1 NavFit session"
+ },
+ "ouraSleep": 83,
+ "versions": {
+  "sleep": "s1",
+  "recovery": "v2",
+  "strain": "t2"
+ },
+ "recoveryFrom": "navfit",
+ "recoveryBand": "Excellent"
+}

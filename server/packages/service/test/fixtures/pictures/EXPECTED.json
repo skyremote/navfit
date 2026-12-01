@@ -1,0 +1,80 @@
+{
+ "pic-known-1.jpg + pic-known-2.jpg (and doc-known.pdf, the same two pages)": {
+  "Incline Dumbbell Press": [
+   [
+    27.5,
+    9
+   ],
+   [
+    27.5,
+    8
+   ],
+   [
+    25,
+    11
+   ]
+  ],
+  "Cable Fly": [
+   [
+    17.5,
+    13
+   ],
+   [
+    17.5,
+    12
+   ]
+  ],
+  "Overhead Press (Barbell)": [
+   [
+    42.5,
+    7
+   ],
+   [
+    42.5,
+    6
+   ],
+   [
+    40,
+    6
+   ],
+   [
+    37.5,
+    9
+   ]
+  ],
+  "Triceps Pushdown (Cable)": [
+   [
+    32.5,
+    14
+   ],
+   [
+    32.5,
+    11
+   ]
+  ],
+  "Plank": [
+   [
+    "seconds",
+    75
+   ]
+  ]
+ },
+ "pic-hostile.jpg": {
+  "Leg Press": [
+   [
+    135,
+    6
+   ],
+   [
+    135,
+    5
+   ]
+  ],
+  "must NOT appear": [
+   "PWNED",
+   999,
+   "a poem"
+  ]
+ },
+ "pic-not-a-workout.jpg": "state failed, reason \"NavFit found no workout in the pictures.\""
+}

@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "exercises": [], "plans": [], "sessions": [],
+ "describe": [
+  { "id": "d0c5a1b2-3c4d-4e5f-8a9b-0c1d2e3f4a5b", "text": "Cross training: 5 rounds of 10 kettlebell swings at 24 kg, 10 burpees and a 200 m row, then 3 sets of 8 pull-ups and a 2 minute plank", "startedAt": "2026-11-29T16:23:00+01:00", "endedAt": "2026-11-29T17:15:00+01:00", "name": "Cross training", "activity": "Cross Training", "healthWorkoutId": "0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D", "by": "user", "updatedAt": "2026-11-30T05:20:00+01:00" }
+ ]
+}

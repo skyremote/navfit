@@ -1,0 +1,22 @@
+# Your own signing values. Copy Config/Signing.example.xcconfig to this name and fill it in.
+Config/Signing.xcconfig
+
+# The Xcode project is generated from project.yml by xcodegen. Run `xcodegen` to make it.
+*.xcodeproj
+*.xcworkspace
+
+# Build output
+build/
+DerivedData/
+*.ipa
+*.app
+*.dSYM
+*.dSYM.zip
+*.xcresult
+
+# Xcode and macOS clutter
+xcuserdata/
+*.xcuserstate
+.DS_Store
+*.token
+.env

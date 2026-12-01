@@ -1,0 +1,117 @@
+# NavFit's server. Settings come from .env (copy .env.example); the data, backups and token files live
+# under NAVFIT_DIR on this machine. No secret is in this file.
+#   app     the only writer of the data. 8080 is the public listener (the phone's routes): put your own
+#           https proxy or tunnel in front of it. 8091 is the home-network listener.
+#   worker  Claude Code, with your own sign-in, for the day's summaries and food estimates; egress is its
+#           only way out (api.anthropic.com only). Both start only with the profile "thinking":
+#           docker compose --profile thinking up -d
+name: navfit
+services:
+  app:
+    build: .
+    image: navfit-server:local
+    container_name: navfit-app
+    hostname: navfit-app
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      NAVFIT_OURA: ${NAVFIT_OURA:-off}
+      NAVFIT_LAN_PHONE: "on"
+      NAVFIT_BEHIND_CLOUDFLARE: ${NAVFIT_BEHIND_CLOUDFLARE:-off}
+      NAVFIT_INSTANCE: navfit-app
+    volumes:
+      - ${NAVFIT_DIR:-./navfit-data}/data:/data
+      - ${NAVFIT_DIR:-./navfit-data}/backups:/backups
+      - ${NAVFIT_DIR:-./navfit-data}/secrets/app:/secrets:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    ports:
+      - "${NAVFIT_PUBLIC_BIND:-127.0.0.1}:8080:8080"
+      - "${NAVFIT_LAN_BIND:-0.0.0.0}:8091:8091"
+    networks: [default, jobs]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    mem_limit: 1g
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  egress:
+    build: deploy/egress
+    image: navfit-egress:local
+    container_name: navfit-egress
+    profiles: [thinking]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    networks: [jobs, default]
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  worker:
+    build: .
+    image: navfit-server:local
+    container_name: navfit-worker
+    profiles: [thinking]
+    command: ["node", "dist/worker.mjs"]
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      NAVFIT_APP: http://app:8091
+      NAVFIT_WORKER_TOKEN_FILE: /run/secrets/worker.token
+      NAVFIT_CLAUDE_TOKEN_FILE: /run/secrets/claude.oauth
+      NAVFIT_MODEL: ${NAVFIT_MODEL:-claude-sonnet-5-5}
+      NAVFIT_WORK_DIR: /work
+      HOME: /home/worker
+      CLAUDE_CONFIG_DIR: /home/worker/.claude
+      HTTPS_PROXY: http://egress:8888
+      HTTP_PROXY: http://egress:8888
+      NO_PROXY: app
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+    # Nothing mounted but the two token files, read only. No data.
+    volumes:
+      - ${NAVFIT_DIR:-./navfit-data}/secrets/app/worker.token:/run/secrets/worker.token:ro
+      - ${NAVFIT_DIR:-./navfit-data}/secrets/worker/claude.oauth:/run/secrets/claude.oauth:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /work:size=64m,uid=1000,gid=1000,mode=0700
+      - /home/worker:size=64m,uid=1000,gid=1000,mode=0700
+    networks: [jobs]
+    depends_on:
+      app:
+        condition: service_healthy
+      egress:
+        condition: service_started
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  # The app, the worker and the proxy. No way out of it but the proxy.
+  jobs:
+    internal: true

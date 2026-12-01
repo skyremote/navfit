@@ -1,0 +1,256 @@
+name: BBHealth
+options:
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+  # Stops before making the project if the signing file is missing, and says what to do.
+  preGenCommand: >-
+    test -f Config/Signing.xcconfig || { echo ""; echo "Config/Signing.xcconfig is missing.";
+    echo "Copy Config/Signing.example.xcconfig to Config/Signing.xcconfig and put your team id and bundle id prefix in it.";
+    echo ""; exit 1; }
+configFiles:
+  Debug: Config/Project.xcconfig
+  Release: Config/Project.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  BBHealth:
+    type: application
+    platform: iOS
+    sources:
+      - BBHealth
+      - Summary
+      - Shared
+      - WatchShared
+      - Glyphs
+      # The widget's view, so the simulator can draw it for screenshots (WidgetPreview.swift).
+      - BBWidget/HealthWidget.swift
+    dependencies:
+      - target: BBWidget
+        embed: true
+      - target: NavFitWatch
+    info:
+      path: BBHealth/Info.plist
+      properties:
+        CFBundleDisplayName: NavFit
+        NavFitKeychainGroup: $(SHARED_KEYCHAIN_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Replaced with the short commit by the "Write the build's commit" script below.
+        NavFitCommit: dev
+        NSHealthShareUsageDescription: NavFit reads your steps, sleep, heart readings, VO2 max, weight, body fat, lean mass and workouts, adds them up by day with your active and resting energy, and sends those daily totals to your own NavFit server. It also reads, for its own screens on this phone only, your heart rate, breathing rate, blood oxygen and wrist temperature during sleep, active energy, exercise minutes, stand hours, walking and running distance, flights climbed, walking heart rate, time in daylight and each workout's energy, distance and heart rate.
+        NSHealthUpdateUsageDescription: NavFit saves to Apple Health only the strength workouts you record with NavFit on your Apple Watch, with their heart rate and active energy. It writes nothing else.
+        NSCameraUsageDescription: NavFit uses the camera only when you take a photo of a meal for your food log, or of a workout you wrote down. The photo goes to your own NavFit server.
+        NSPhotoLibraryUsageDescription: NavFit opens your photos only when you choose a photo of a meal, or a screenshot or photo of a workout. The photos you choose go to your own NavFit server.
+        # NavFit is offered for pictures and PDFs in other apps' "Open in" and share lists (no extension:
+        # the file is opened in the app, which leads to "Log a past workout" with it attached).
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Picture or PDF of a workout
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.image
+              - com.adobe.pdf
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleURLTypes:
+          - CFBundleURLName: $(APP_BUNDLE_ID)
+            CFBundleURLSchemes:
+              - navfit
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(APP_BUNDLE_ID).refresh
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities:
+          - healthkit
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: BBHealth/BBHealth.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+        com.apple.developer.healthkit.background-delivery: true
+        keychain-access-groups:
+          - $(SHARED_KEYCHAIN_GROUP)
+    preBuildScripts:
+      - name: Check the signing file
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ ! -f "${PROJECT_DIR}/Config/Signing.xcconfig" ]; then
+            echo "error: Config/Signing.xcconfig is missing. Copy Config/Signing.example.xcconfig to Config/Signing.xcconfig and put your team id and bundle id prefix in it."
+            exit 1
+          fi
+          if [ "${DEVELOPMENT_TEAM}" = "YOURTEAMID" ] || [ "${BUNDLE_ID_PREFIX}" = "com.example" ]; then
+            echo "warning: Config/Signing.xcconfig still holds the example values. Put your own team id and bundle id prefix in it before building for a phone."
+          fi
+    postBuildScripts:
+      # Settings shows which build is on the phone: the short commit, with "+" when built from uncommitted changes.
+      - name: Write the build's commit
+        basedOnDependencyAnalysis: false
+        # After Xcode writes the Info.plist (they used to run side by side, and the stamp was lost).
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        script: |
+          commit=$(git -C "$SRCROOT" rev-parse --short HEAD 2>/dev/null || echo dev)
+          if [ -n "$(git -C "$SRCROOT" status --porcelain --untracked-files=no 2>/dev/null)" ]; then commit="$commit+"; fi
+          /usr/libexec/PlistBuddy -c "Set :NavFitCommit $commit" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+    attributes:
+      SystemCapabilities:
+        com.apple.HealthKit:
+          enabled: 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        PRODUCT_NAME: BBHealth
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_PREVIEWS: YES
+  BBWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - BBWidget
+      - Shared
+      - Glyphs
+    info:
+      path: BBWidget/Info.plist
+      properties:
+        CFBundleDisplayName: NavFit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NavFitKeychainGroup: $(SHARED_KEYCHAIN_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: BBWidget/BBWidget.entitlements
+      properties:
+        keychain-access-groups:
+          - $(SHARED_KEYCHAIN_GROUP)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(WIDGET_BUNDLE_ID)
+        PRODUCT_NAME: BBWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        ENABLE_PREVIEWS: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+  NavFitWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - NavFitWatch
+      - WatchShared
+      - Glyphs
+      # The session record, its live rules and the exercise library, shared with the iPhone.
+      - Summary/StrengthRecords.swift
+      - Summary/StrengthSession.swift
+      - Summary/StrengthBook.swift
+      - Summary/StrengthStats.swift
+      - Summary/ExerciseLibrary.swift
+      - Summary/Workouts.swift
+      - Summary/Describe.swift
+    info:
+      path: NavFitWatch/Info.plist
+      properties:
+        CFBundleDisplayName: NavFit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(APP_BUNDLE_ID)
+        WKRunsIndependentlyOfCompanionApp: false
+        WKBackgroundModes:
+          - workout-processing
+        NSHealthShareUsageDescription: NavFit reads your heart rate, active energy and workouts to show them live while you train.
+        NSHealthUpdateUsageDescription: NavFit saves the strength workouts you record with it, with their heart rate and active energy, to Apple Health. It writes nothing else.
+    entitlements:
+      path: NavFitWatch/NavFitWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    attributes:
+      SystemCapabilities:
+        com.apple.HealthKit:
+          enabled: 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(WATCH_BUNDLE_ID)
+        PRODUCT_NAME: NavFitWatch
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "4"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_PREVIEWS: YES
+        SKIP_INSTALL: YES
+  NavFitWatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    sources:
+      - NavFitWatchTests
+      - WatchSharedTests
+      - WatchShared
+      - Summary/StrengthRecords.swift
+      - Summary/StrengthSession.swift
+      - Summary/StrengthBook.swift
+      - Summary/StrengthStats.swift
+      - Summary/ExerciseLibrary.swift
+      - Summary/Workouts.swift
+      - Summary/Describe.swift
+    dependencies:
+      - target: NavFitWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(WATCH_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/NavFitWatch.app/NavFitWatch
+        BUNDLE_LOADER: $(TEST_HOST)
+  BBHealthTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - BBHealthTests
+      - WatchSharedTests
+      - Summary
+      - Shared
+      - WatchShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+  BBHealthUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - BBHealthUITests
+    dependencies:
+      - target: BBHealth
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: BBHealth
+schemes:
+  BBHealth:
+    build:
+      targets:
+        BBHealth: all
+        BBHealthTests: [test]
+    test:
+      targets:
+        - BBHealthTests
+        - name: BBHealthUITests
+          parallelizable: false
+  NavFitWatch:
+    build:
+      targets:
+        NavFitWatch: all
+        NavFitWatchTests: [test]
+    test:
+      targets:
+        - NavFitWatchTests
